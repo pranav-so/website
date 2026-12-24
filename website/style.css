@@ -1,0 +1,415 @@
+/* ---------------------------------------------------------------
+   VERSION 2 of the site (December 2026).
+   Font: Computer Modern Sans, the sans-serif font LaTeX uses.
+   Layout: grey menu panel down the left edge, text to its right,
+   text left-aligned (ragged right edge, never justified).
+   --------------------------------------------------------------- */
+
+/* The font files live in the fonts/ folder next to this file, so the
+   site doesn't depend on anyone else's server. */
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("fonts/cmunss.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("fonts/cmunsx.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("fonts/cmunsi.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("fonts/cmunso.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Colours. Change a value once and it updates everywhere. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;          /* page background                    */
+  --text: #111111;        /* main text                          */
+  --muted: #5f5f66;       /* menu items, footer, dates          */
+  --rule: #e2e2e6;        /* thin divider lines (light grey)    */
+  --accent: #111111;      /* links + the page you're on (same as text; was blue #2a60a7) */
+}
+
+/* Dark mode colours. These switch on by themselves when the visitor's
+   computer or phone is set to dark mode. Change a value here to change it
+   in dark mode only. */
+@media (prefers-color-scheme: dark) {
+  html:root {   /* "html" makes these win over the panel colour set further down */
+  color-scheme: dark;
+  --bg: #17181b;          /* page background (near-black, not pure black) */
+  --text: #e4e4e8;        /* main text                          */
+  --muted: #9b9ba4;       /* menu items, footer, dates          */
+  --rule: #2e2f35;        /* thin divider lines                 */
+  --accent: #e4e4e8;      /* links + the page you're on (same as text) */
+  --panel: #1f2024;       /* side panel on wide screens         */
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* Stops the page shifting sideways between short and long pages. */
+html { scrollbar-gutter: stable; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Computer Modern Sans", "CMU Sans Serif", "Latin Modern Sans", sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  text-align: left;       /* left-aligned, not justified */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Phones: one stacked column (menu on top, text below). The two-column
+   layout kicks in on wide screens; see the bottom of this file. */
+.wrap {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ---------------- left column: photo, menu, links ---------------- */
+
+/* Photo window (hidden for now; see index.html). The grey line under the
+   photo belongs to it, so it comes back when the photo does. */
+.headshot {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0;
+}
+.headshot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.headshot + .menu {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+}
+
+/* The page menu: plain words, one per line, grey; the page you're on is
+   blue. Change font-size to resize, or gap to space them out. */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 18px;
+}
+.menu a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.menu a:hover { color: var(--text); }
+.menu a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* The links with small icons (email, Twitter, Goodreads), under a grey line. */
+.elsewhere {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 18px;
+}
+.elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  text-decoration: underline;   /* shows it's a link */
+  text-underline-offset: 0.3em; /* sits below the _ in pranav_so */
+}
+.elsewhere a:hover { color: var(--text); }
+.elsewhere svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The "dark mode" / "light mode" button: looks like a plain grey word,
+   like the menu items, not like a button. */
+/* ---------------- right column: the text ---------------- */
+
+.content { margin-top: 2.5rem; }
+
+/* The page title: your name on the home page, "Work" etc. elsewhere.
+   Every page title is the same size (30px). */
+h1 {
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.15;
+  margin: 0 0 2.25rem;   /* space under the page title (was 1.5rem) */
+}
+h1 a { color: inherit; text-decoration: none; }
+
+h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 1rem;
+}
+
+.content section + section { margin-top: 2rem; }
+
+p { margin: 0 0 1.1rem; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+
+/* Photo above the intro on the home page (hidden for now). */
+.intro-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.5rem;
+}
+
+/* Bulleted list of writing / projects. */
+.entries { margin: 0; padding-left: 1.5rem; }
+.entries li { margin: 0; }
+.entries .meta { color: var(--muted); margin-left: 0.4rem; }
+
+/* Notebook toggles: click the question to show or hide the notes. */
+.note + .note { margin-top: 1rem; }
+.note summary {
+  position: relative;
+  padding-left: 1.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+.note summary::-webkit-details-marker { display: none; }
+.note summary::before { content: "\25B8"; position: absolute; left: 0; }
+.note[open] summary::before { content: "\25BE"; }
+.note-body { margin-top: 1rem; padding-left: 1.25rem; }
+
+/* Gallery: pictures are laid out in rows, left to right (newest first), and
+   each new row starts again in the left column. 1 column on phones, 2 on
+   mid-size screens, 3 on wide screens, each picture with a small grey credit
+   line under it. Change the number in repeat(...) to change how many
+   columns there are, and gap to change the space between pictures. */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;        /* each picture keeps its own height */
+}
+@media (min-width: 700px)  { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+
+.gallery-item {
+  margin: 0;
+  min-width: 0;              /* lets long captions wrap inside the column */
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+.gallery-item figcaption {
+  margin-top: 0.5rem;
+  font-size: 14px;
+  color: var(--muted);
+}
+.gallery-item figcaption a { color: inherit; }
+.gallery-item img { cursor: zoom-in; }
+
+/* Pop-up viewer (see gallery.js): the picture zooms up over a dimmed page. */
+.viewer {
+  max-width: 92vw;
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  cursor: zoom-out;
+  outline: none;
+}
+.viewer::backdrop { background: rgba(20, 20, 24, 0.82); }
+.viewer img {
+  display: block;
+  max-width: 92vw;
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.viewer-caption {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: #e6e6ea;
+}
+.viewer-caption a { color: inherit; }
+.viewer[open] img,
+.viewer[open] .viewer-caption { animation: zoom-in 0.22s ease-out; }
+.viewer[open]::backdrop { animation: fade-in 0.22s ease-out; }
+@keyframes zoom-in { from { transform: scale(0.85); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+/* People who've asked their computer for less motion get no zoom effect. */
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open] img, .viewer[open] .viewer-caption, .viewer[open]::backdrop { animation: none; }
+}
+
+/* Small grey copyright line, pinned to the bottom of the screen with a thin
+   grey line above it. On short pages it sits at the bottom of the window;
+   on long pages it comes after the text, at least 4rem below it.
+   (The page and text column stretch to the full window height so the
+   footer can be pushed down; see .wrap and .content.) */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 24px);   /* 24px = the coloured band on phones */
+}
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.content > :has(+ .site-footer) { margin-bottom: 4rem; }
+.site-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  color: var(--muted);
+}
+@media (min-width: 1024px) {
+  .wrap { min-height: 100vh; }      /* no band on wide screens */
+}
+
+/* ---------------- phones: menu runs across the top ---------------- */
+/* On phones there's no side panel, so the coloured squares run as a band
+   across the very top of the page instead (picture: mosaic-wide.png). */
+body::before {
+  content: "";
+  display: block;
+  height: 24px;
+  background: var(--squares-wide, url("mosaic-wide.png")) top left / auto 24px repeat-x;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 1023px) {
+  .menu, .elsewhere {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+  }
+  .elsewhere { margin-top: 0.9rem; padding-top: 0.9rem; }
+}
+
+/* ---------------- wide screens: grey side panel ----------------
+   The menu sits in a light grey panel down the left edge of the window
+   and stays put while the page scrolls. The text starts 5rem to the right
+   of the panel. Change 240px to make the panel wider or narrower, and
+   30rem to make the lines of text longer or shorter. */
+@media (min-width: 1024px) {
+  :root {
+    --panel: #f6f6f8;   /* panel colour */
+    --strip: 36px;      /* width of the coloured-squares strip (3 squares x 12px) */
+  }
+
+  .wrap {
+    max-width: none;
+    margin: 0;
+    padding: 4.5rem 5rem 3rem calc(240px + var(--strip) + 5rem);
+  }
+  .rail {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: calc(240px + var(--strip));
+    padding: 4.5rem 2rem 2rem calc(2rem + var(--strip));
+    overflow-y: auto;            /* scrolls inside if the window is very short */
+    background: var(--panel);
+    border-right: 1px solid var(--rule);
+  }
+  .content { max-width: 30rem; margin-top: 0; }
+  /* Wider column for pages marked class="content wide" (the gallery).
+     Raise or lower 64rem to change how wide it gets. */
+  .content.wide { max-width: 64rem; }
+
+  /* Strip of coloured squares down the left edge of the grey panel.
+     The pattern is the picture mosaic-tall.png, where every pixel becomes
+     one square. For a new pattern, swap that file; for bigger squares,
+     raise --strip above (each square = --strip / 3). */
+  .rail::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: var(--strip);
+    background: var(--squares-tall, url("mosaic-tall.png")) top left / var(--strip) auto repeat-y;
+    image-rendering: pixelated;   /* keeps the squares crisp, not blurry */
+  }
+  body::before { display: none; }
+}
+
+/* ---------------- MENU PANEL ON THE RIGHT (current design) ----------------
+   Every page has class="nav-right" on <body>, which switches this on.
+   Remove that class from a page to put its menu back on the left.
+   The grey menu panel runs down the right edge of the window, and the
+   coloured squares run down the far left edge, with the text in between.
+   Phones are unchanged (menu across the top). */
+@media (min-width: 1024px) {
+  /* Text starts 5rem to the right of the coloured strip, and stops 5rem
+     short of the grey panel. Change either 5rem to move it in or out. */
+  .nav-right .wrap {
+    padding: 4.5rem calc(240px + 5rem) 3rem calc(var(--strip) + 5rem);
+  }
+  /* The panel is now just the grey block: the squares have left it. */
+  .nav-right .rail {
+    left: auto;
+    right: 0;
+    width: 240px;
+    padding: 4.5rem 2rem 2rem 2rem;
+    border-right: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .nav-right .rail::after { display: none; }
+
+  /* Strip of coloured squares down the far left edge of the window.
+     It stays put while the page scrolls, like the panel. For bigger
+     squares, raise --strip above (each square = --strip / 3). */
+  .nav-right::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--strip);
+    background: var(--squares-tall, url("mosaic-tall.png")) top left / var(--strip) auto repeat-y;
+    image-rendering: pixelated;   /* keeps the squares crisp, not blurry */
+  }
+}

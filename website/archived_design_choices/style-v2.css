@@ -1,0 +1,236 @@
+/* ---------------------------------------------------------------
+   VERSION 2 of the site (December 2026).
+   Font: Computer Modern Sans, the sans-serif font LaTeX uses.
+   Layout: menu column on the left, text column on the right,
+   text left-aligned (ragged right edge, never justified).
+   --------------------------------------------------------------- */
+
+/* The font files live in the fonts/ folder next to this file, so the
+   site doesn't depend on anyone else's server. */
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("../fonts/cmunss.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("../fonts/cmunsx.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("../fonts/cmunsi.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Sans";
+  src: url("../fonts/cmunso.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Colours. Change a value once and it updates everywhere. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;          /* page background                    */
+  --text: #111111;        /* main text                          */
+  --muted: #5f5f66;       /* menu items, footer, dates          */
+  --rule: #e2e2e6;        /* thin divider lines (light grey)    */
+  --accent: #2a60a7;      /* links + the page you're on (blue)  */
+}
+
+* { box-sizing: border-box; }
+
+/* Stops the page shifting sideways between short and long pages. */
+html { scrollbar-gutter: stable; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Computer Modern Sans", "CMU Sans Serif", "Latin Modern Sans", sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  text-align: left;       /* left-aligned, not justified */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Phones: one stacked column (menu on top, text below). The two-column
+   layout kicks in on wide screens; see the bottom of this file. */
+.wrap {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ---------------- left column: photo, menu, links ---------------- */
+
+/* Photo window (hidden for now; see index.html). The grey line under the
+   photo belongs to it, so it comes back when the photo does. */
+.headshot {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0;
+}
+.headshot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.headshot + .menu {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+}
+
+/* The page menu: plain words, one per line, grey; the page you're on is
+   blue. Change font-size to resize, or gap to space them out. */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 18px;
+}
+.menu a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.menu a:hover { color: var(--text); }
+.menu a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* The links with small icons (email, Twitter, Goodreads), under a grey line. */
+.elsewhere {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 18px;
+}
+.elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.elsewhere a:hover { color: var(--text); }
+.elsewhere svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------- right column: the text ---------------- */
+
+.content { margin-top: 2.5rem; }
+
+/* The page title: your name on the home page, "Work" etc. elsewhere.
+   Every page title is the same size (30px). */
+h1 {
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+}
+h1 a { color: inherit; text-decoration: none; }
+
+h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 1rem;
+}
+
+.content section + section { margin-top: 2rem; }
+
+p { margin: 0 0 1.1rem; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+
+/* Photo above the intro on the home page (hidden for now). */
+.intro-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.5rem;
+}
+
+/* Bulleted list of writing / projects. */
+.entries { margin: 0; padding-left: 1.5rem; }
+.entries li { margin: 0; }
+.entries .meta { color: var(--muted); margin-left: 0.4rem; }
+
+/* Notebook toggles: click the question to show or hide the notes. */
+.note + .note { margin-top: 1rem; }
+.note summary {
+  position: relative;
+  padding-left: 1.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+.note summary::-webkit-details-marker { display: none; }
+.note summary::before { content: "\25B8"; position: absolute; left: 0; }
+.note[open] summary::before { content: "\25BE"; }
+.note-body { margin-top: 1rem; padding-left: 1.25rem; }
+
+/* Small grey copyright line at the bottom of the text column. */
+.site-footer {
+  margin-top: 4rem;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------------- phones: menu runs across the top ---------------- */
+@media (max-width: 1023px) {
+  .menu, .elsewhere {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+  }
+  .elsewhere { margin-top: 0.9rem; padding-top: 0.9rem; }
+}
+
+/* ---------------- wide screens: two columns ----------------
+   200px menu column on the left, then a 5.6rem gap, then the text column.
+   The pair is centred on the page. Raise or lower 30rem to make the
+   lines of text longer or shorter. */
+@media (min-width: 1024px) {
+  .wrap {
+    max-width: 72rem;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 30rem);
+    justify-content: center;
+    gap: 5.6rem;
+    align-items: start;
+    padding-top: 4.5rem;
+  }
+  .rail { grid-column: 1; }
+  .content { grid-column: 2; margin-top: 0; }
+
+  /* The menu column scrolls away with the page. To make it stay put,
+     add: position: sticky; top: 4.5rem; */
+}

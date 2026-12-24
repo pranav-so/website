@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pranav Aggarwal</title>
+  <meta name="description" content="Increasing state capacity in India — advising government departments, research, and open-source data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:title" content="Pranav Aggarwal">
+  <meta property="og:description" content="Increasing state capacity in India — advising government departments, research, and open-source data.">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style-original.css">
+  <!-- LAYOUT B: masthead (name left + menu right on one line; text left, photo right)
+       These rules apply only to this page; style.css is unchanged. -->
+  <style>
+    /* Horizontal button bar: same buttons as the original menu, in a row. */
+    .menu-top { width: auto; display: inline-flex; flex-wrap: wrap; gap: 1px; }
+    .menu-top a { text-align: center; padding: 0.1rem 0.9rem; }
+    .menu-top a + a { margin-top: 0; }
+    .menu-top a:active {
+      padding: calc(0.1rem + 1px) calc(0.9rem - 1px) calc(0.1rem - 1px) calc(0.9rem + 1px);
+    }
+
+    /* Top row: your name on the left, buttons on the right, grey line under
+       both. Below: text on the left, photo on the right. */
+    .masthead {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem 2rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--rule);
+    }
+    .masthead h1 { margin: 0; }
+    .body { margin-top: 2.5rem; }
+    .content { margin-top: 0; border-top: 0; padding-top: 0; }
+    .body .headshot { max-width: 200px; }
+    .wrap { max-width: 38rem; display: block; padding-top: 3rem; }
+    @media (min-width: 1024px) {
+      .wrap { display: block; max-width: calc(36rem + 5.6rem + 200px + 3rem); }
+      .body {
+        display: grid; grid-template-columns: minmax(0, 36rem) 200px;
+        gap: 5.6rem; align-items: start;
+      }
+      .body .content { grid-column: 1; grid-row: 1; }
+      .body .rail { grid-column: 2; grid-row: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1><a href="index-layout-b.html">Pranav Aggarwal</a></h1>
+    <nav class="menu menu-top" aria-label="Main" ontouchstart="">
+      <a href="index-layout-b.html" aria-current="page">home</a>
+      <a href="work-layout-b.html">work</a>
+      <a href="notebook-layout-b.html">notebook</a>
+      <a href="contact-layout-b.html">contact</a>
+    </nav>
+  </header>
+
+  <div class="body">
+    <aside class="rail">
+      <div class="headshot">
+        <img src="../pranav_headshot.jpeg" alt="Pranav Aggarwal">
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="intro">
+      <p>
+        I'm a fourth-year undergraduate, studying Philosophy, Politics, Economics
+        at <a href="https://www.ashoka.edu.in/">Ashoka University</a>.
+      </p>
+      <p>
+        Currently, I <a href="work-layout-b.html">work</a> on increasing economic growth in
+        India by advising government departments. I previously worked at <a href="https://www.cegis.org/">CEGIS</a>, the
+        <a href="https://vidhilegalpolicy.in/">Vidhi Centre for Legal Policy</a>
+        and <a href="https://fast-india.org/">FAST-India</a>.
+      </p>
+      <p>
+        If you'd like to chat,
+        <a href="contact-layout-b.html">here's a standing invite to get in touch</a>!
+      </p>
+    </section>
+    </main>
+  </div>
+
+</div>
+
+<!-- ================= FOOTER — KEEP IDENTICAL ON EVERY PAGE ================= -->
+<footer class="site-footer">
+  <span>&copy; 2026 Pranav Aggarwal</span>
+  <a href="contact-layout-b.html">email</a>
+  <a href="https://x.com/pranav_so">twitter</a>
+  <a href="https://www.goodreads.com/user/show/199798468-pranav-aggarwal">goodreads</a>
+</footer>
+
+</body>
+</html>

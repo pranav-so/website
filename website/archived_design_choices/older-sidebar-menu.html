@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== EDIT ME: title shown in the browser tab ===== -->
+  <title>Pranav Aggarwal</title>
+  <meta name="description" content="Increasing state capacity in India — advising government departments, research, and open-source data.">
+
+  <!-- Social preview: what shows up when someone pastes your link in
+       WhatsApp/Twitter/LinkedIn. URLs must be full https:// ones. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:title" content="Pranav Aggarwal">
+  <meta property="og:description" content="Increasing state capacity in India — advising government departments, research, and open-source data.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="style-original.css">
+    <style>
+    /* ---------- vertical menu pinned to the left edge of the window ----------
+       The buttons are the same as the original menu (blue, raised, thin
+       black lines between them). position: fixed keeps the menu in place
+       while the page scrolls. Change width to make the buttons wider. */
+    .side-menu {
+      position: fixed;
+      left: 0;
+      top: 3rem;          /* lines the top button up with your name */
+      width: 150px;
+      border-left: 0;     /* flush against the edge of the screen */
+      z-index: 10;
+    }
+
+    .side-menu a {
+      text-align: left;
+      padding: 0.1rem 0.9rem;
+    }
+
+    .side-menu a:active {
+      padding: calc(0.1rem + 1px) calc(0.9rem - 1px) calc(0.1rem - 1px) calc(0.9rem + 1px);
+    }
+
+    /* House icon on the home button. Change 1em to resize it. */
+    .home-icon {
+      display: inline-block;
+      width: 1em; height: 1em;
+      vertical-align: -0.12em;
+      margin-right: 0.3em;
+    }
+
+    /* Wide screens: keep the page clear of the menu, then centre it in the
+       space that's left. Text on the left, photo on the right. */
+    @media (min-width: 1024px) {
+      body { padding-left: 150px; }
+      .wrap { grid-template-columns: minmax(0, 36rem) 200px; }
+      .content { grid-column: 1; grid-row: 1; }
+      .rail    { grid-column: 2; grid-row: 1; }
+    }
+
+    /* Phones and small windows: there isn't room for a side menu, so the
+       buttons become a row across the top of the page instead. */
+    @media (max-width: 1023px) {
+      .side-menu {
+        position: static;
+        width: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1px;
+        border-left: 1px solid #000000;
+        margin: 2rem 1.5rem 0;
+      }
+      .side-menu a { flex: 1 1 auto; text-align: center; }
+      .side-menu a + a { margin-top: 0; }
+      .wrap { padding-top: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ MENU — PINNED TO THE LEFT EDGE OF THE WINDOW ============
+     To add a button, copy one <a> line (and paste it into every page). -->
+<nav class="menu side-menu" aria-label="Main" ontouchstart="">
+  <a href="index-sidebar.html" aria-current="page"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z" fill="currentColor"/></svg>home</a>
+  <a href="work-sidebar.html">work</a>
+  <a href="notebook-sidebar.html">notebook</a>
+  <a href="gallery-sidebar.html">gallery</a>
+  <a href="quests-sidebar.html">quests</a>
+  <a href="contact-sidebar.html">contact</a>
+</nav>
+<!-- ============================ END MENU ============================ -->
+<div class="wrap">
+
+  <!-- ============ LEFT COLUMN (HOME PAGE ONLY) ============
+       Photo only. The menu now sits in the bar at the top of the page. -->
+  <aside class="rail">
+
+    <a href="index-sidebar.html">
+      <div class="headshot">
+        <img src="../pranav_headshot.jpeg" alt="Pranav Aggarwal">
+      </div>
+    </a>
+
+  </aside>
+  <!-- ==================== END LEFT COLUMN ==================== -->
+
+  <!-- ================= RIGHT COLUMN ================= -->
+  <main class="content">
+
+    <h1><a href="index-sidebar.html">Pranav Aggarwal</a></h1>
+
+    <section class="intro">
+      <p>
+        I'm a fourth-year undergraduate, studying Philosophy, Politics, Economics
+        at <a href="https://www.ashoka.edu.in/">Ashoka University</a>.
+      </p>
+      <p>
+        Currently, I <a href="work-sidebar.html">work</a> on increasing economic growth in
+        India by advising government departments. I previously worked at <a href="https://www.cegis.org/">CEGIS</a>, the
+        <a href="https://vidhilegalpolicy.in/">Vidhi Centre for Legal Policy</a>
+        and <a href="https://fast-india.org/">FAST-India</a>.
+      </p>
+      <p>
+        If you'd like to chat,
+        <a href="contact-sidebar.html">here's a standing invite to get in touch</a>!
+      </p>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ================= FOOTER — KEEP IDENTICAL ON EVERY PAGE ================= -->
+<footer class="site-footer">
+  <span>&copy; 2026 Pranav Aggarwal</span>
+  <a href="contact-sidebar.html">email</a>
+  <a href="https://x.com/pranav_so">twitter</a>
+  <a href="https://www.goodreads.com/user/show/199798468-pranav-aggarwal">goodreads</a>
+</footer>
+
+</body>
+</html>

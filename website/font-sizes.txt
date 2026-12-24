@@ -1,0 +1,40 @@
+FONT SIZES ON THE SITE
+======================
+
+All sizes are set in style.css. Search for the name in brackets to find
+the line to change.
+
+Font everywhere: Computer Modern Sans (the LaTeX sans-serif font).
+The font files are in the fonts/ folder.
+
+
+What                                   Size    Bold?   Where in style.css
+-------------------------------------  ------  ------  ------------------
+Page titles (your name, "Work" etc.)   30px    yes     h1
+Section headings                       22px    yes     h2
+Paragraphs, links, lists               19px    no      body
+Menu words in the grey panel           18px    no      .menu
+  (the page you're on is bold blue)
+@pranav_so link (under the menu)       18px    no      .elsewhere
+Copyright line at the bottom           15px    no      .site-footer
+Gallery credit ("via @...")            14px    no      .gallery-item figcaption
+
+
+Widths (wide screens)
+---------------------
+Grey menu panel on the left            240px + 36px strip of coloured squares
+                                       on its left edge; stays put when scrolling
+Gap between panel and text             5rem (= about 80px)
+Text column                            30rem (= about 570px) at most
+Gallery page                           64rem wide, pictures in 3 columns
+
+To make the panel wider or narrower, or the lines of text longer or
+shorter, change 240px or 30rem near the bottom of style.css.
+
+On phones there is no panel: the menu runs across the top and the text
+sits underneath, at most 38rem (= about 720px) wide.
+
+The coloured squares are the pictures mosaic-tall.png (side panel) and
+mosaic-wide.png (band across the top on phones). Each pixel = one square.
+
+Earlier designs (home page only) are kept in archived_design_choices/.

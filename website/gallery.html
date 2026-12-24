@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Gallery — Pranav Aggarwal</title>
+  <meta name="description" content="Pranav Aggarwal's gallery.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/gallery.html">
+  <meta property="og:title" content="Gallery — Pranav Aggarwal">
+  <meta property="og:description" content="Pranav Aggarwal's gallery.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Same stylesheet as the homepage, so this page looks identical. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="squares.js"></script>
+</head>
+<body class="nav-right">
+<div class="wrap">
+
+  <!-- ============ MENU COLUMN (shown on the RIGHT of the screen) — SAME ON EVERY PAGE ============
+       If you add a menu item, paste it into the other pages too.
+       aria-current marks the page you're on (shown in bold). -->
+  <aside class="rail">
+
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">home</a>
+      <a href="work.html">work</a>
+      <a href="notebook.html">notebook</a>
+      <a href="gallery.html" aria-current="page">gallery</a>
+      <a href="play.html">play</a>
+      <a href="contact.html">contact</a>
+    </nav>
+
+    <ul class="elsewhere">
+      <li><a href="https://x.com/pranav_so">@pranav_so</a></li>
+    </ul>
+
+  </aside>
+  <!-- ======================= END MENU COLUMN ======================= -->
+
+  <!-- "wide" makes this page's text column wider than the others (see style.css). -->
+  <main class="content wide">
+    <h1>Gallery</h1>
+
+    <section class="intro gallery">
+      <!-- To add a picture: put the file in the gallery-images folder, then copy
+           one whole <figure>...</figure> block and change the file name,
+           the description (alt) and the credit line. Newest at the top. -->
+
+      <figure class="gallery-item">
+        <img src="gallery-images/basu-cutting-of-bushes.png"
+             alt="Kaushik Basu visits a rural employment site where the main work is the 'cutting of bushes'; a carefully maintained log of employment is kept, but the bushes have grown back with the rains. Asked why the bushes needed to be cut, his guide replies, 'In order to create jobs.' 'Keynes would be happy.'">
+        <figcaption>
+          from Kaushik Basu, <cite>Policymaker's Journal</cite> (2015)
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="gallery-images/coffey-spears-sitapur.png"
+             alt="Diane Coffey and Dean Spears on Sitapur district: its infant mortality rate of 82 deaths per 1,000 live births would have ranked 190th out of 195 countries, and its 2011 population of 4.5 million equalled the Central African Republic's. 'Perhaps Sitapur should have counted as its own country.'">
+        <figcaption>
+          from Diane Coffey and Dean Spears, <cite>Where India Goes</cite> (2017)
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="gallery-images/nilekani-rebooting-india-tembhli.png"
+             alt="Tembhli, a small Bhil hamlet in Maharashtra's Nandurbar district with no proper roads or electricity, was given asphalted roads, fixed water pumps and its first-ever electricity connection in late 2010, because it was chosen as the place where the Government of India would flag off the Aadhaar programme.">
+        <figcaption>
+          from Nandan Nilekani and Viral Shah, <cite>Rebooting India: Realizing a Billion Aspirations</cite> (2015)
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="gallery-images/caro-power-broker.png"
+             alt="Robert Caro on Robert Moses: 'When the curtain rose on the next act of Moses' life, idealism was gone from the stage. In its place was an understanding that ideas—dreams—were useless without power to transform them into reality. ... Why, when Moses pushed the appointment blank across his desk, did the Mayor say not a word? Possibly because there was nothing to say. Power had spoken.'">
+        <figcaption>
+          from Robert Caro, <cite>The Power Broker</cite> (1974)
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="gallery-images/cowen-raising-aspirations.png"
+             alt="Tyler Cowen: 'At critical moments in time, you can raise the aspirations of other people significantly, especially when they are relatively young, simply by suggesting they do something better or more ambitious than what they might have in mind. ... This is in fact one of the most valuable things you can do with your time and with your life.'">
+        <figcaption>
+          from Tyler Cowen, via
+          <a href="https://marginalrevolution.com/marginalrevolution/2018/10/high-return-activity-raising-others-aspirations.html">Marginal Revolution</a>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="gallery-images/lucas-possibilities.png"
+             alt="Robert Lucas: 'I do not see how one can look at figures like these without seeing them as representing possibilities. Is there some action a government of India could take that would lead the Indian economy to grow like Indonesia's or Egypt's? ... Once one starts to think about them, it is hard to think about anything else.'">
+        <figcaption>
+          from Robert Lucas,
+          <a href="https://doi.org/10.1016/0304-3932(88)90168-7">"On the Mechanics of Economic Development"</a> (1988)
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="gallery-images/programming-is-writing.png"
+             alt="A book page: programming, like writing, is a test of understanding; words like 'because', 'obviously' and 'therefore' reveal gaps in our reasoning, and a computer is immune to mere eloquence.">
+        <figcaption>
+          via <a href="https://x.com/zetalyrae/status/2063376697081401675">@zetalyrae</a> on Twitter
+        </figcaption>
+      </figure>
+    </section>
+    <footer class="site-footer">&copy; 2026 Pranav Aggarwal</footer>
+  </main>
+
+</div>
+
+
+<!-- Click-to-enlarge pop-up for the pictures above. -->
+<script src="gallery.js"></script>
+</body>
+</html>

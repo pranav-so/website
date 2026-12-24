@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== EDIT ME: title shown in the browser tab ===== -->
+  <title>Pranav Aggarwal</title>
+  <meta name="description" content="Increasing state capacity in India — advising government departments, research, and open-source data.">
+
+  <!-- Social preview: what shows up when someone pastes your link in
+       WhatsApp/Twitter/LinkedIn. URLs must be full https:// ones. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:title" content="Pranav Aggarwal">
+  <meta property="og:description" content="Increasing state capacity in India — advising government departments, research, and open-source data.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="style-original.css">
+  <!-- Extra rules for the horizontal top menu. They only apply to this page;
+       style.css and the other pages are unchanged. -->
+  <style>
+    /* The bar lines up with the edges of the page, like the footer line. */
+    .topbar {
+      width: min(100% - 3rem, 35rem);
+      margin: 2rem auto 0;
+    }
+
+    /* Two groups of buttons: home on the left edge, the rest on the right. */
+    .menu-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem 1rem;
+    }
+
+    /* Each group: buttons side by side. The black background shows through
+       the 1px gaps as thin lines between buttons. */
+    .menu-group {
+      width: auto;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 1px;
+    }
+
+    .menu-top a {
+      text-align: center;
+      padding: 0.1rem 0.9rem;
+    }
+
+    .menu-top a + a { margin-top: 0; }
+
+    .menu-top a:active {
+      padding: calc(0.1rem + 1px) calc(0.9rem - 1px) calc(0.1rem - 1px) calc(0.9rem + 1px);
+    }
+
+    /* House icon on the home button, white like the words. Change 1em to
+       make it bigger or smaller; margin-right is the space before "home". */
+    .home-icon {
+      display: inline-block;
+      width: 1em; height: 1em;
+      vertical-align: -0.12em;
+      margin-right: 0.3em;
+    }
+
+    /* On phones the right-hand group drops under the home button and
+       stretches across the full width, so no black gap shows. */
+    @media (max-width: 700px) {
+      .menu-group:last-child { flex: 1 1 100%; }
+      .menu-group:last-child a { flex: 1 1 auto; }
+    }
+
+    /* Space between the button bar and the page below it. */
+    .topbar + .wrap { padding-top: 3rem; }
+
+    @media (min-width: 1024px) {
+      .topbar {
+        width: min(100% - 3rem, 200px + 5.6rem + 25.2rem);
+        margin-top: 3rem;
+      }
+      /* Text column first (left), photo column second (right). */
+      /* Text column (25.2rem, about 403px), then the 200px photo column.
+         Overall page about 693px wide. Change 25.2rem in all three places
+         here to make the text wider or narrower; the photo stays the same. */
+      .wrap { grid-template-columns: minmax(0, 25.2rem) 200px; }
+      .site-footer { width: min(100% - 3rem, 200px + 5.6rem + 25.2rem); }
+      /* Raise to push the page further down from the menu. */
+      .topbar + .wrap { padding-top: 4rem; }
+      .content { grid-column: 1; grid-row: 1; }
+      .rail    { grid-column: 2; grid-row: 1; }
+    }
+
+    /* ---------- home icon + blue line ----------
+       Home is a plain blue house (no button). It sits on a thin blue line that runs
+       from the left edge of the page to the bottom of the right-hand buttons.
+       Change 1.53em and 1.3em together to resize the house; the 1px in .menu-left is the line's thickness. */
+    .menu-top { align-items: flex-end; }
+
+    .home-link,
+    .menu-top a.home-link,
+    .menu-top a.home-link:active {
+      display: block;
+      padding: 0;
+      line-height: 0;          /* so the house sits right on the line */
+      color: var(--accent);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .home-link:hover,
+    .home-link:active { color: var(--accent-pressed); }
+    .home-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    .home-link .home-icon {
+      width: 1.53em; height: 1.3em;
+      margin: 0;
+      vertical-align: bottom;
+    }
+
+    .menu-left {
+      flex: 1 1 auto;
+      text-align: left;      /* house at the left end of the line */
+      line-height: 0;        /* no extra space under the house */
+      /* LINE REMOVED FOR NOW. To bring it back, change 0 below to:
+         1px solid var(--accent) */
+      border-bottom: 0;
+      margin-right: -1rem;   /* cancels the bar's gap so the line touches the buttons */
+    }
+    .menu-top .menu-left a.home-link {
+      display: inline-block;
+      padding-bottom: 8px;   /* space between the house and the line */
+      margin-left: 2px;      /* nudges the house right from the start of the line */
+    }
+
+    /* Phones: the buttons drop under the house, so the line isn't needed. */
+    @media (max-width: 700px) {
+      .menu-left { border-bottom: 0; margin-right: 0; }
+    }
+
+    /* No grey line under the page title (or your name on the home page). */
+    .content > h1,
+    .content > h2 {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* ---------- house drawn like a raised button ----------
+       Same blue face as the buttons, with pale-blue/white highlights on
+       the top/left edges and mid-blue shading on the bottom/right (no black). Pressed: the edges swap and the
+       house nudges down-right, like a button being pushed in.
+       Change height (and width to match) to resize it. */
+    .menu-top .menu-left a.home-link .home-button {
+      width: 27px;
+      height: 23px;
+      overflow: visible;
+    }
+    .house-face    { fill: var(--accent); }
+    .bevel-light   { stroke: #c9daf0; }
+    .bevel-dark    { stroke: var(--accent-pressed); }
+    .house-outline { fill: none; stroke: var(--accent-light); stroke-width: 0.6; stroke-linejoin: miter; }
+
+    .home-link:hover .house-face { fill: var(--accent-pressed); }
+    .home-link:active .house-face  { fill: var(--accent-pressed); }
+    .home-link:active .bevel-light { stroke: var(--accent-pressed); }
+    .home-link:active .bevel-dark  { stroke: #c9daf0; }
+    .home-link:active .house-shape { transform: translate(0.6px, 0.6px); }
+  </style>
+</head>
+<body>
+
+<!-- ============ TOP MENU — HORIZONTAL BUTTON BAR ============
+     Same buttons as before, laid out in a row across the top.
+     To add a button: copy one <a> line. ontouchstart lets the pressed
+     look show on iPhones too. -->
+<header class="topbar">
+  <nav class="menu-top" aria-label="Main" ontouchstart="">
+    <!-- Left: the blue house, sitting on a thin blue line that runs
+         from the left edge of the page to the bottom of the buttons. -->
+    <div class="menu-left">
+      <a class="home-link" href="index-topmenu.html" aria-current="page" aria-label="home" title="home"><svg class="home-icon home-button" viewBox="1.4 2.2 21.2 18.2" aria-hidden="true" focusable="false"><defs><clipPath id="house-clip"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></clipPath></defs><g class="house-shape"><path class="house-face" d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/><g clip-path="url(#house-clip)" fill="none" stroke-width="2.6" stroke-linecap="square"><path class="bevel-light" d="M2 12 12 3M5 12v8M14 15v5"/><path class="bevel-dark" d="M12 3l10 9M19 12v8M2 12h3M19 12h3M5 20h5M14 20h5M10 20v-5h4"/></g><path class="house-outline" d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></g></svg></a>
+    </div>
+    <!-- Right: every other button. To add one, copy an <a> line here. -->
+    <div class="menu menu-group">
+      <a href="work-topmenu.html">work</a>
+      <a href="notebook-topmenu.html">notebook</a>
+      <a href="gallery-topmenu.html">gallery</a>
+      <a href="quests-topmenu.html">quests</a>
+      <a href="contact-topmenu.html">contact</a>
+    </div>
+  </nav>
+</header>
+<!-- ====================== END TOP MENU ====================== -->
+
+<div class="wrap">
+
+  <!-- ============ LEFT COLUMN (HOME PAGE ONLY) ============
+       Photo only. The menu now sits in the bar at the top of the page. -->
+  <!-- PHOTO HIDDEN FOR NOW. To bring it back, delete this line, the one
+       below it, and the line marked HIDE after the photo.
+  <aside class="rail">
+
+    <a href="index-topmenu.html">
+      <div class="headshot">
+        <img src="../pranav_headshot.jpeg" alt="Pranav Aggarwal">
+      </div>
+    </a>
+
+  </aside>
+  HIDE -->
+  <!-- ==================== END LEFT COLUMN ==================== -->
+
+  <!-- ================= RIGHT COLUMN ================= -->
+  <main class="content">
+
+    <h1><a href="index-topmenu.html">Pranav Aggarwal</a></h1>
+
+    <section class="intro">
+      <p>
+        I'm a fourth-year undergraduate, studying Philosophy, Politics, Economics
+        at <a href="https://www.ashoka.edu.in/">Ashoka University</a>.
+      </p>
+      <p>
+        Currently, I <a href="work-topmenu.html">work</a> on increasing economic growth in
+        India by advising government departments. I previously worked at <a href="https://www.cegis.org/">CEGIS</a>, the
+        <a href="https://vidhilegalpolicy.in/">Vidhi Centre for Legal Policy</a>
+        and <a href="https://fast-india.org/">FAST-India</a>.
+      </p>
+      <p>
+        If you'd like to chat,
+        <a href="contact-topmenu.html">here's a standing invite to get in touch</a>!
+      </p>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ================= FOOTER — KEEP IDENTICAL ON EVERY PAGE ================= -->
+<footer class="site-footer">
+  <span>&copy; 2026 Pranav Aggarwal</span>
+  <a href="contact-topmenu.html">email</a>
+  <a href="https://x.com/pranav_so">twitter</a>
+  <a href="https://www.goodreads.com/user/show/199798468-pranav-aggarwal">goodreads</a>
+</footer>
+
+</body>
+</html>
