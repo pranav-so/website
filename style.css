@@ -129,7 +129,13 @@ body {
   font-weight: bold;
 }
 
-/* The links with small icons (email, Twitter, Goodreads), under a grey line. */
+/* Keeps a short run of words together, so it never breaks across two
+   lines. Used for the email address on the contact page. */
+.nowrap { white-space: nowrap; }
+
+/* A list of links under a grey line, in the menu column (email,
+   Goodreads, and the like). Nothing uses it at the moment: it is kept
+   here so a links list can be added back without rewriting the style. */
 .elsewhere {
   list-style: none;
   margin: 1.25rem 0 0;
@@ -146,7 +152,7 @@ body {
   gap: 0.6rem;
   color: var(--muted);
   text-decoration: underline;   /* shows it's a link */
-  text-underline-offset: 0.3em; /* sits below the _ in pranav_so */
+  text-underline-offset: 0.3em; /* clears a descender or an underscore */
 }
 .elsewhere a:hover { color: var(--text); }
 .elsewhere svg {
